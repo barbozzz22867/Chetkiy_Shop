@@ -1,0 +1,89 @@
+<UserControl x:Class="ChetkiyShop.Desktop.CatalogWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F7F7F7">
+    <UserControl.Resources>
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,14"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,4"/>
+        </Style>
+        <Style x:Key="BlackButton" TargetType="Button">
+            <Setter Property="Background" Value="#111111"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="205"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#111111">
+            <DockPanel Margin="14">
+                <TextBlock DockPanel.Dock="Top"
+                           Text="CHETKIY&#10;SHOP"
+                           Foreground="White"
+                           FontSize="29"
+                           FontWeight="ExtraBold"
+                           Margin="8,25,0,45"/>
+                <StackPanel>
+                    <Button Content="⌂   Главная" Style="{StaticResource NavButton}" Click="Home_Click"/>
+                    <Button Content="▦   Каталог" Style="{StaticResource NavButton}" Click="Catalog_Click"/>
+                    <Button Style="{StaticResource NavButton}" Click="Cart_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🛒   Корзина  "/>
+                            <TextBlock x:Name="SidebarCartCount" Text="0" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <TextBlock DockPanel.Dock="Bottom"
+                           Text="Стиль. Комфорт.&#10;Chetkiy."
+                           Foreground="#AAAAAA"
+                           FontSize="19"
+                           FontWeight="Bold"
+                           Margin="8,0,0,25"/>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="70"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="White"
+                    BorderBrush="#EAEAEA" BorderThickness="0,0,0,1"
+                    Padding="25,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="CHETKIY SHOP"
+                               FontSize="21"
+                               FontWeight="ExtraBold"
+                               VerticalAlignment="Center"/>
+                    <Button Grid.Column="1" Style="{StaticResource BlackButton}" Click="Cart_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Корзина  "/>
+                            <TextBlock x:Name="CartCount" Text="0" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <ContentControl x:Name="PageHost" Grid.Row="1"/>
+        </Grid>
+    </Grid>
+</UserControl>

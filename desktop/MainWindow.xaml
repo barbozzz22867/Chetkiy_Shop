@@ -1,0 +1,15 @@
+<Window x:Class="ChetkiyShop.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ChetkiyShop.Desktop"
+        Title="Chetkiy Shop"
+        Width="1280"
+        Height="850"
+        MinWidth="1000"
+        MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="#F7F7F7">
+    <Grid>
+        <local:CatalogWindow/>
+    </Grid>
+</Window>
