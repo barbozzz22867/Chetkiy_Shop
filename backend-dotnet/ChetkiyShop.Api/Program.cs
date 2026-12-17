@@ -1,7 +1,7 @@
-
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 builder.Services.AddCors(options =>
 {
@@ -18,12 +18,12 @@ var app = builder.Build();
 
 app.UseCors("Frontend");
 
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.MapGet("/api/health", () =>
-    Results.Ok(new { status = "ok" }));
+    Results.Ok(new { status = "ok" }))
+    .WithTags("Health")
+    .WithSummary("Проверка работоспособности API");
 
 app.Run();
