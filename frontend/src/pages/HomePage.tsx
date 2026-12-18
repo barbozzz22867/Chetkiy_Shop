@@ -63,7 +63,7 @@ export default function HomePage() {
 
         <Link
           to="/catalog"
-          className="mt-10 inline-flex items-center gap-3 bg-black px-8 py-4 text-sm font-bold text-white transition hover:bg-gray-800"
+          className="mt-10 inline-flex cursor-pointer items-center gap-3 bg-black px-8 py-4 text-sm font-bold text-white transition hover:bg-gray-800"
         >
           Перейти в каталог
           <ArrowRight size={18} />
@@ -86,7 +86,7 @@ export default function HomePage() {
 
             <Link
               to="/catalog"
-              className="inline-flex items-center gap-2 text-sm font-bold transition hover:text-gray-500"
+              className="inline-flex cursor-pointer items-center gap-2 text-sm font-bold transition hover:text-gray-500"
             >
               Весь каталог <ArrowUpRight size={18} />
             </Link>
@@ -97,7 +97,7 @@ export default function HomePage() {
               <Link
                 to={`/catalog?category=${encodeURIComponent(category.title)}`}
                 key={category.number}
-                className="group min-w-0"
+                className="group min-w-0 cursor-pointer"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-gray-100">
                   <img
@@ -159,7 +159,7 @@ export default function HomePage() {
 
             <Link
               to="/catalog"
-              className="mt-8 inline-flex items-center gap-3 border border-white px-7 py-4 text-sm font-bold transition hover:bg-white hover:text-black"
+              className="mt-8 inline-flex cursor-pointer items-center gap-3 border border-white px-7 py-4 text-sm font-bold transition hover:bg-white hover:text-black"
             >
               Открыть каталог <ArrowRight size={17} />
             </Link>
@@ -208,7 +208,7 @@ export default function HomePage() {
 
         <Link
           to="/catalog"
-          className="mt-9 inline-flex items-center gap-3 bg-black px-8 py-4 text-sm font-bold text-white transition hover:bg-gray-800"
+          className="mt-9 inline-flex cursor-pointer items-center gap-3 bg-black px-8 py-4 text-sm font-bold text-white transition hover:bg-gray-800"
         >
           Перейти в каталог <ArrowRight size={18} />
         </Link>

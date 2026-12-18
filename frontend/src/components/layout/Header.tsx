@@ -1,9 +1,8 @@
 
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 export default function Header() {
   const location = useLocation()
-  const navigate = useNavigate()
 
   const handleLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (location.pathname === '/') {
@@ -15,6 +14,16 @@ export default function Header() {
     } else {
       window.scrollTo(0, 0)
     }
+  }
+
+  const getLinkClass = (path: string) => {
+    const isActive = location.pathname === path
+
+    return `transition-colors ${
+      isActive
+        ? 'text-black underline underline-offset-8 decoration-2'
+        : 'text-gray-500 hover:text-black'
+    }`
   }
 
   return (
@@ -29,16 +38,19 @@ export default function Header() {
         </Link>
 
         <nav className="flex items-center gap-6 text-sm font-medium">
-          <Link to="/" className="transition hover:text-gray-500">
+          <Link to="/" className={getLinkClass('/')}>
             Главная
           </Link>
-          <Link to="/catalog" className="transition hover:text-gray-500">
+
+          <Link to="/catalog" className={getLinkClass('/catalog')}>
             Каталог
           </Link>
-          <Link to="/cart" className="transition hover:text-gray-500">
+
+          <Link to="/cart" className={getLinkClass('/cart')}>
             Корзина
           </Link>
-          <Link to="/login" className="transition hover:text-gray-500">
+
+          <Link to="/login" className={getLinkClass('/login')}>
             Войти
           </Link>
         </nav>

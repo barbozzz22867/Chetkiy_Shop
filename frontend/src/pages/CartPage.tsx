@@ -163,7 +163,7 @@ export default function CartPage() {
             <button
               type="button"
               onClick={clearCart}
-              className="group inline-flex items-center justify-center gap-3 border border-gray-200 px-5 py-3 text-xs font-bold uppercase tracking-widest text-gray-500 transition duration-300 hover:border-black hover:bg-black hover:text-white"
+              className="group inline-flex cursor-pointer items-center justify-center gap-3 border border-gray-200 px-5 py-3 text-xs font-bold uppercase tracking-widest text-gray-500 transition duration-300 hover:border-black hover:bg-black hover:text-white"
             >
               <Trash
                 size={16}
@@ -192,7 +192,7 @@ export default function CartPage() {
 
           <Link
             to="/catalog"
-            className="mt-8 inline-flex items-center gap-3 bg-black px-8 py-4 text-sm font-bold text-white transition hover:bg-gray-800"
+            className="mt-8 inline-flex cursor-pointer items-center gap-3 bg-black px-8 py-4 text-sm font-bold text-white transition hover:bg-gray-800"
           >
             <ArrowLeft size={18} />
             Перейти в каталог
@@ -240,7 +240,7 @@ export default function CartPage() {
                         <button
                           type="button"
                           onClick={() => decreaseQuantity(product.id)}
-                          className="p-3 transition hover:bg-gray-100"
+                          className="cursor-pointer p-3 transition hover:bg-gray-100"
                           aria-label="Уменьшить количество"
                         >
                           <Minus size={16} />
@@ -253,7 +253,7 @@ export default function CartPage() {
                         <button
                           type="button"
                           onClick={() => increaseQuantity(product.id)}
-                          className="p-3 transition hover:bg-gray-100"
+                          className="cursor-pointer p-3 transition hover:bg-gray-100"
                           aria-label="Увеличить количество"
                         >
                           <Plus size={16} />
@@ -267,7 +267,7 @@ export default function CartPage() {
                       <button
                         type="button"
                         onClick={() => removeItem(product.id)}
-                        className="p-3 text-gray-400 transition hover:text-black"
+                        className="cursor-pointer p-3 text-gray-400 transition hover:text-black"
                         aria-label="Удалить товар"
                         title="Удалить товар"
                       >
@@ -281,7 +281,7 @@ export default function CartPage() {
 
             <Link
               to="/catalog"
-              className="mt-8 inline-flex items-center gap-2 text-sm font-bold transition hover:text-gray-500"
+              className="mt-8 inline-flex cursor-pointer items-center gap-2 text-sm font-bold transition hover:text-gray-500"
             >
               <ArrowLeft size={17} />
               Продолжить покупки

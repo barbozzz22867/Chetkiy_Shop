@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from '@/app/Layout'
 import HomePage from '@/pages/HomePage'
@@ -10,13 +11,16 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Страницы с Header и Footer */}
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/catalog" element={<CatalogPage />} />
           <Route path="/cart" element={<CartPage />} />
-          <Route path="/login" element={<LoginPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
+
+        {/* Страница авторизации без Header и Footer */}
+        <Route path="/login" element={<LoginPage />} />
       </Routes>
     </BrowserRouter>
   )
