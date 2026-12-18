@@ -1,3 +1,4 @@
+using ChetkiyShop.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace ChetkiyShop.Infrastructure.Data;
@@ -8,4 +9,6 @@ public class ApplicationDbContext : DbContext
         : base(options)
     {
     }
+
+    public DbSet<User> Users { get; set; }
 }
